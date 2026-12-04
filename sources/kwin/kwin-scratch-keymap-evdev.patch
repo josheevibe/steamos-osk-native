@@ -1,0 +1,10 @@
+--- a/src/xkb.cpp
++++ b/src/xkb.cpp
+@@ -1356,6 +1356,7 @@
+     const QString keyMapString = QString::asprintf(
+         R"eof(xkb_keymap {
+   xkb_keycodes "custom" {
++    include "evdev+aliases(qwerty)"
+     <CSTM> = %d;
+   };
+   xkb_types "(custom)" { include "complete" };
