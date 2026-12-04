@@ -97,6 +97,7 @@ source=(
     "kwin-584bba0-official.patch"
     "kwin-steam-unicode-tab.patch"
     "kwin-eis-inputmethod-modifiers.patch"
+    "kwin-scratch-keymap-evdev.patch"
 )
 sha256sums=(
     "345b45d400884cc6b00f4b3585cc056aa2780f32afe2df394d20c5a98273c559"
@@ -111,6 +112,7 @@ sha256sums=(
     "f9b6deb59e6f252e51b5e96aa506db0edfc68342d9e5127a6a5aa74da312d1b0"
     "c07035e9fcc8811a5a54d97f25e503da10d8d26fb6ed44b8df382aba3c2eb334"
     "5ed1a755c9708d0d35e6c8f731e839842155608e4f66db4be00c0e21b42e403f"
+    "109590bb4c3e0725e6ff2649b6f65719f27593b12778a728a39024aa56f52bb1"
 )
 
 validpgpkeys=('E0A3EB202F8E57528E13E72FD7574483BB57B18D'  # Jonathan Esk-Riddell <jr@jriddell.org>
@@ -131,6 +133,7 @@ prepare() {
   patch -p1 -d "$srcdir/$pkgname-$pkgver" -i "$srcdir/kwin-584bba0-official.patch"
   patch -p1 -d "$srcdir/$pkgname-$pkgver" -i "$srcdir/kwin-steam-unicode-tab.patch"
   patch -p1 -d "$srcdir/$pkgname-$pkgver" -i "$srcdir/kwin-eis-inputmethod-modifiers.patch"
+  patch -p1 -d "$srcdir/$pkgname-$pkgver" -i "$srcdir/kwin-scratch-keymap-evdev.patch"
 }
 
 build() {
