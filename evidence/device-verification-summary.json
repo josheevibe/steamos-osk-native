@@ -35,7 +35,7 @@
   "menuLayer": 3,
   "installedState": {
     "time": "2026-10-28T14:05:19.722695+09:00",
-    "packages": "kwin 6.7.3-1.7.2\nxorg-xwayland 24.1.14-1.1.1",
+    "packages": "kwin 6.7.3-1.7.3\nxorg-xwayland 24.1.14-1.1.1",
     "readonly": "enabled",
     "kwinCapability": "/usr/bin/kwin_wayland cap_sys_nice=ep",
     "steamUiSHA256": "692083495994d2b2cf686effd89c11fa987aefa45787cbfa212627c37eda9c7a"
