@@ -17,7 +17,7 @@
    출력 폴더는 존재하지 않아야 한다. root 권한은 필요 없다.
    동봉 원본 압축파일 및 패치 SHA256을 확인하고 Valve 패치부터 순서대로 적용한다.
    Valve의 0006 패치는 공식 6.7.3 소스에도 문맥 fuzz가 필요하다.
-   적용 후 변경된 29개 파일의 해시를 실제 설치본 빌드 소스와 전부 대조하므로
+   적용 후 변경된 30개 파일의 해시를 실제 설치본 빌드 소스와 전부 대조하므로
    단순히 patch 명령이 성공했는지에만 의존하지 않는다.
 
 3. 변경점과 의존성
@@ -25,6 +25,8 @@
    https://github.com/KDE/kwin/commit/584bba048bd4c52c893a2fc601c39f2fbfe27032
    scratch keycode를 Chromium이 인식하는 F24로 옮긴다. 이미 포함된 버전은 중복 적용하지 않는다.
    kwin-steam-unicode-tab.patch: EIS에서 Unicode U+0009를 표준 XKB Tab으로 정규화한다.
+   kwin-eis-inputmethod-modifiers.patch: Valve 0006 패치가 입력기 그랩을 건너뛰는
+   KWin::EisDevice 이벤트에 대해 Shift 등 모디파이어도 그랩 대신 포커스 클라이언트로 전달한다.
    xwayland-native-unicode.patch: 명시적으로 바뀐 X11 키맵을 추적하고 큐에 문자값을 저장한다.
    정상 키의 master 키맵 사용은 유지하여 다른 키보드 배열을 보존한다.
 
