@@ -13,7 +13,7 @@ Steam+X 가상키보드의 한글 누락과 Tab 오류를 원래 입력 경로�
 | 기기 | Lenovo Legion Go S |
 | OS | SteamOS 3.9.5, build `20261023.100`, x86_64 |
 | 세션 | KDE Wayland 데스크톱 |
-| KWin | `6.7.3-1.7` → `6.7.3-1.7.2` |
+| KWin | `6.7.3-1.7` → `6.7.3-1.7.3` |
 | XWayland | `24.1.14-1.1` → `24.1.14-1.1.1` |
 | 라이브러리 | [tested-environment.json](tested-environment.json)에 기록한 버전 |
 
@@ -44,6 +44,7 @@ python3 window-rule.py install
 
 - **KWin Unicode 전달:** Chromium이 인식하는 임시 키코드를 사용하는 [KDE 공식 수정](https://github.com/KDE/kwin/commit/584bba048bd4c52c893a2fc601c39f2fbfe27032)을 백포트했습니다.
 - **Tab:** Steam OSK의 Unicode U+0009를 표준 XKB Tab으로 정규화합니다.
+- **EIS 모디파이어(Shift 특수문자·대문자):** Wayland 입력기(IBus 등) 그랩이 활성화된 상태에서도 `KWin::EisDevice`의 `Shift` 등 모디파이어가 포커스 클라이언트로 직접 전달되도록 수정해 `Shift + 숫자` 특수문자(`!@#$%^&*()`)와 기호·영문 대문자 풀림 문제를 해결했습니다.
 - **XWayland 문자 누락:** 클라이언트가 바꾼 임시 키 매핑을 보존하고, 대기 이벤트에 입력 당시 문자값을 저장합니다. 일반 키의 기존 키보드 배열 처리는 유지합니다.
 - **선택적 창 규칙:** Steam OSK가 입력칸 포커스를 빼앗지 않고 시작 메뉴 위에 표시되도록 합니다. 기본 창 제목은 한국어 Steam 기준이며 다른 언어는 `--title`로 지정합니다.
 
@@ -51,9 +52,9 @@ python3 window-rule.py install
 
 ## 검증과 남은 문제
 
-- 패키지 바이너리로 격리 Wayland 환경에서 1000자 × 3회, 새 연결의 첫 300자 일치.
+- 패키지 바이너리로 격리 Wayland + IBus(한글) 환경에서 Edge 1,008자 × 3회(한글·쌍자음·`Shift+숫자` 특수문자·기호·영문 대소문자·Tab 혼합), 기존 1,000자 × 3회 및 새 연결 첫 300자 일치.
 - 실제 Steam OSK 터치 입력으로 Edge 주소창 335자, 본문 111자 전체 문자열 일치.
-- 삽입·삭제·Tab, GTK/Qt 다음 입력칸 이동, 독일어 키보드 배열 시험 통과.
+- GTK 전체 특수문자(`!@#$%^&*()` 등)·콜드 스타트·삽입·삭제·Tab, GTK/Qt 다음 입력칸 이동, 독일어 키보드 배열 시험 통과.
 - 실제 데스크톱에서 OSK 레이어 9, 시작 메뉴 레이어 3 확인.
 - 배포용 도구 안전성 시험 10개 통과. 실제 재설치 시험 대신 현재 기기에서 읽기 전용 검사를 수행했습니다.
 
@@ -72,7 +73,7 @@ sudo python3 manage.py rollback
 
 ## 소스와 유지보수
 
-`sources/`에 원본 소스, Valve 패치, 추가 수정과 빌드 레시피를 보관합니다. `prepare-sources.py`는 새로운 폴더에서 소스를 재구성하고 수정된 29개 파일이 검증 당시 빌드 소스와 일치하는지 확인합니다.
+`sources/`에 원본 소스, Valve 패치, 추가 수정과 빌드 레시피를 보관합니다. `prepare-sources.py`는 새로운 폴더에서 소스를 재구성하고 수정된 30개 파일이 검증 당시 빌드 소스와 일치하는지 확인합니다.
 
 ```bash
 python3 prepare-sources.py /새로운/소스폴더
