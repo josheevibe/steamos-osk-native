@@ -12,11 +12,11 @@
         },
         "6.7.3-1.7.3": {
           "file": "packages/kwin-6.7.3-1.7.3-x86_64.pkg.tar.zst",
-          "sha256": "423abeac6b76c5ac6c326844c92e2d96f09888d95510555f8c8cf420bccf3f3b"
+          "sha256": "94ad282275c2923313b95ff7567cb6e7314840fb80e12321bca03d984fa1880f"
         }
       },
       "installed_files": {
-        "/usr/lib/libkwin.so.6.7.3": "54ff673d84caef517ac361e7eef64fb7607be7e0675a0398d2c70de0e564b11b",
+        "/usr/lib/libkwin.so.6.7.3": "46954ba25fae24fd533eaccdd11f6ce0e04e0f77356d76900b126c2b13e0d58f",
         "/usr/lib/qt6/plugins/kwin/plugins/eis.so": "ca06a1639e23d0997868647a2d1ffb432a75d9cddc5f4666bf246b5d8fc0ec19"
       },
       "base_files": {
