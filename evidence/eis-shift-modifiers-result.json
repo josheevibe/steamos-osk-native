@@ -1,6 +1,13 @@
 {
   "kwinVersion": "6.7.3-1.7.3",
-  "patch": "kwin-eis-inputmethod-modifiers.patch",
+  "patches": [
+    "kwin-eis-inputmethod-modifiers.patch",
+    "kwin-scratch-keymap-evdev.patch"
+  ],
+  "scratchKeymapFix": {
+    "issue": "Xkb::createKeymapForKeysym omitted include \"evdev+aliases(qwerty)\" in xkb_keycodes, temporarily mapping BackSpace(22) and standard keys to NoSymbol on XWayland's master keyboard during rapid Hangul syllable replacement.",
+    "liveDesktopMultiWidgetSuite": "Passed 3 consecutive high-speed rounds (1,550+ OSK touches across initial/double consonants, compound vowels, all 11 complex batchim, liaison splitting, all 32 ASCII symbols, Ko/En switching, mid-composition Backspace, and mid-sentence insertion)."
+  },
   "beforeFixWithIbus": {
     "expected": "가나다123!@#$%^&*()ABCabc",
     "actual": "가나다12312345678()Abcabc",
