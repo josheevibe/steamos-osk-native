@@ -7,7 +7,7 @@
 pkgname=kwin
 pkgver=6.7.3
 _dirver=$(echo $pkgver | cut -d. -f1-3)
-pkgrel=1.7.2
+pkgrel=1.7.3
 pkgdesc='An easy to use, but flexible, Wayland compositor'
 arch=(x86_64)
 url='https://kde.org/plasma-desktop/'
@@ -96,6 +96,7 @@ source=(
     "0003-workspace-remove-sleep-inhibition-while-no-outputs-a.patch"
     "kwin-584bba0-official.patch"
     "kwin-steam-unicode-tab.patch"
+    "kwin-eis-inputmethod-modifiers.patch"
 )
 sha256sums=(
     "345b45d400884cc6b00f4b3585cc056aa2780f32afe2df394d20c5a98273c559"
@@ -109,6 +110,7 @@ sha256sums=(
     "ae91f261441a27bd48876798de14c3b25cc9a35c52d2e0f70e4c2eeb435bb778"
     "f9b6deb59e6f252e51b5e96aa506db0edfc68342d9e5127a6a5aa74da312d1b0"
     "c07035e9fcc8811a5a54d97f25e503da10d8d26fb6ed44b8df382aba3c2eb334"
+    "5ed1a755c9708d0d35e6c8f731e839842155608e4f66db4be00c0e21b42e403f"
 )
 
 validpgpkeys=('E0A3EB202F8E57528E13E72FD7574483BB57B18D'  # Jonathan Esk-Riddell <jr@jriddell.org>
@@ -128,6 +130,7 @@ prepare() {
   patch -p1 -d "$srcdir/$pkgname-$pkgver" -i "$srcdir/0003-workspace-remove-sleep-inhibition-while-no-outputs-a.patch"
   patch -p1 -d "$srcdir/$pkgname-$pkgver" -i "$srcdir/kwin-584bba0-official.patch"
   patch -p1 -d "$srcdir/$pkgname-$pkgver" -i "$srcdir/kwin-steam-unicode-tab.patch"
+  patch -p1 -d "$srcdir/$pkgname-$pkgver" -i "$srcdir/kwin-eis-inputmethod-modifiers.patch"
 }
 
 build() {

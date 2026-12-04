@@ -1,0 +1,24 @@
+--- a/src/keyboard_input.cpp
++++ b/src/keyboard_input.cpp
+@@ -10,6 +10,7 @@
+ 
+ #include "config-kwin.h"
+ 
++#include "core/inputdevice.h"
+ #include "input_event.h"
+ #include "input_event_spy.h"
+ #include "inputmethod.h"
+@@ -332,9 +333,12 @@
+         m_filteredKeys.removeOne(key);
+     }
+ 
++    // Synthetic EIS events skip InputEventFilter::passToInputMethod, so their
++    // modifiers must go directly to the focused client instead of an active IM grab.
++    const bool skipInputMethod = device && device->metaObject()->className() == QLatin1String("KWin::EisDevice");
+     bool forwardModifiers = true;
+ 
+-    if (auto *inputmethod = kwinApp()->inputMethod()) {
++    if (auto *inputmethod = kwinApp()->inputMethod(); inputmethod && !skipInputMethod) {
+         inputmethod->forwardModifiers(InputMethod::NoForce);
+         if (inputmethod->keyboardGrab()) {
+             // when an input grab is established, we will forward the modifier explicitly as part of the grab
