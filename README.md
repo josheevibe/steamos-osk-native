@@ -42,7 +42,7 @@ python3 window-rule.py install
 
 ## 수정 내용
 
-- **KWin Unicode 전달:** Chromium이 인식하는 임시 키코드를 사용하는 [KDE 공식 수정](https://github.com/KDE/kwin/commit/584bba048bd4c52c893a2fc601c39f2fbfe27032)을 백포트했습니다.
+- **KWin Unicode 전달 및 임시 키맵 기본 키 보존:** Chromium이 인식하는 임시 키코드를 사용하는 [KDE 공식 수정](https://github.com/KDE/kwin/commit/584bba048bd4c52c893a2fc601c39f2fbfe27032)을 백포트하고, 임시 `custom` 키맵(`src/xkb.cpp`)에 `evdev+aliases(qwerty)` 키코드 정의를 포함시켜 빠른 한글 조합 교체 중 `BackSpace` 등 표준 키가 `NoSymbol`로 유실되던 경쟁 상태를 수정했습니다.
 - **Tab:** Steam OSK의 Unicode U+0009를 표준 XKB Tab으로 정규화합니다.
 - **EIS 모디파이어(Shift 특수문자·대문자):** Wayland 입력기(IBus 등) 그랩이 활성화된 상태에서도 `KWin::EisDevice`의 `Shift` 등 모디파이어가 포커스 클라이언트로 직접 전달되도록 수정해 `Shift + 숫자` 특수문자(`!@#$%^&*()`)와 기호·영문 대문자 풀림 문제를 해결했습니다.
 - **XWayland 문자 누락:** 클라이언트가 바꾼 임시 키 매핑을 보존하고, 대기 이벤트에 입력 당시 문자값을 저장합니다. 일반 키의 기존 키보드 배열 처리는 유지합니다.
@@ -73,7 +73,7 @@ sudo python3 manage.py rollback
 
 ## 소스와 유지보수
 
-`sources/`에 원본 소스, Valve 패치, 추가 수정과 빌드 레시피를 보관합니다. `prepare-sources.py`는 새로운 폴더에서 소스를 재구성하고 수정된 30개 파일이 검증 당시 빌드 소스와 일치하는지 확인합니다.
+`sources/`에 원본 소스, Valve 패치, 추가 수정과 빌드 레시피를 보관합니다. `prepare-sources.py`는 새로운 폴더에서 소스를 재구성하고 수정된 31개 파일이 검증 당시 빌드 소스와 일치하는지 확인합니다.
 
 ```bash
 python3 prepare-sources.py /새로운/소스폴더
