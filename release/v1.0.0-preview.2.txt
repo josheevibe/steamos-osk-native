@@ -1,0 +1,26 @@
+SteamOS native OSK fixes — v1.0.0-preview.2
+
+Steam+X 가상키보드의 Unicode 전달·Tab·Shift 특수문자/대문자 모디파이어·창 레이어 처리를 위한 시험 배포판입니다.
+SteamOS 3.9.5 build 20261023.100 / x86_64 / KDE Wayland 데스크톱에서 검증했습니다.
+기기: Lenovo Legion Go S. 다른 기기, 게임 모드, 강제 X11 Edge는 검증/해결 범위에 포함되지 않습니다.
+
+변경점 (v1.0.0-preview.1 → v1.0.0-preview.2):
+- KWin 6.7.3-1.7.2 → 6.7.3-1.7.3 (kwin-eis-inputmethod-modifiers.patch 추가)
+- Wayland 입력기(IBus/Hangul 등) 그랩이 활성화된 실제 데스크톱 환경에서 KWin::EisDevice의
+  Shift 등 모디파이어가 포커스 클라이언트로 전달되지 않아 Shift+숫자 특수문자(!@#$%^&*())와
+  기호·영문 대문자가 풀리던 문제를 수정했습니다.
+
+다운로드할 파일:
+- steamos-osk-native-1.0.tar.gz (원본/수정 패키지, 설치·복원 도구, 전체 소스 및 패치)
+- steamos-osk-native-1.0.tar.gz.sha256 (압축파일 SHA256)
+
+SHA256: 75a1716422df34f480a9047b071cb5fb866b500b6a4eccb332cb297244ba82e8
+
+압축을 풀고 python3 manage.py check부터 실행하세요.
+이전 배포판(v1.0.0-preview.1)을 manage.py로 설치한 기기에서는 먼저 기존 백업으로 복원한 뒤
+백업 디렉터리를 비우고 새 버전을 설치하세요.
+설치·복원 방법과 남은 제한은 저장소 README를 확인하세요.
+GitHub 자동 생성 Source code 파일에는 설치용 바이너리 패키지가 들어 있지 않습니다.
+
+검증: IBus(한글) 활성 격리 Wayland에서 Edge 1,008자 × 3회(한글·쌍자음·Shift+숫자 특수문자·기호·대소문자·Tab) 전체 일치,
+GTK 전체 특수문자·콜드 스타트·독일어 배열 통과, 배포 도구 모의 시험 10개 및 실기기 읽기 전용 검사 통과.
