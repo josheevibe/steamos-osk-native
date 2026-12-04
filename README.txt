@@ -8,8 +8,8 @@ Steam이 전달하는 문자를 앱까지 운반하는 KWin 및 XWayland의 버�
 경로를 유지한다. 터치 이벤트를 마우스로 바꾸거나 앱 입력칸에 문자를 직접 넣는
 상주 우회 프로그램은 설치하지 않는다.
 
-1) KWin: Chromium이 인식하는 Unicode 임시 키코드 사용, 표준 Tab 변환,
-   입력기(IBus) 그랩 활성 시 Shift 등 EIS 모디파이어 직접 전달(특수문자·대문자).
+1) KWin: Chromium이 인식하는 Unicode 임시 키코드 사용, 임시 키맵의 evdev 기본 키 보존,
+   표준 Tab 변환, 입력기(IBus) 그랩 활성 시 Shift 등 EIS 모디파이어 직접 전달(특수문자·대문자).
 2) XWayland: 임시 문자 매핑이 덮이는 경쟁 상태 수정, 대기 이벤트 문자값 보존.
 3) 선택적 KWin 창 규칙: Steam OSK의 포커스와 메뉴 위 레이어 처리.
 
