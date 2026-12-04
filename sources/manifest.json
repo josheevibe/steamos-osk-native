@@ -12,7 +12,8 @@
       "0002-workspace-correctly-delay-suspend.patch",
       "0003-workspace-remove-sleep-inhibition-while-no-outputs-a.patch",
       "kwin-584bba0-official.patch",
-      "kwin-steam-unicode-tab.patch"
+      "kwin-steam-unicode-tab.patch",
+      "kwin-eis-inputmethod-modifiers.patch"
     ],
     "sha256": {
       "kwin-6.7.3.tar.xz": "345b45d400884cc6b00f4b3585cc056aa2780f32afe2df394d20c5a98273c559",
@@ -25,7 +26,8 @@
       "0002-workspace-correctly-delay-suspend.patch": "ea5992dca4d81beb27bfff1307d331664b947b582bd1315968024da677b793f0",
       "0003-workspace-remove-sleep-inhibition-while-no-outputs-a.patch": "ae91f261441a27bd48876798de14c3b25cc9a35c52d2e0f70e4c2eeb435bb778",
       "kwin-584bba0-official.patch": "f9b6deb59e6f252e51b5e96aa506db0edfc68342d9e5127a6a5aa74da312d1b0",
-      "kwin-steam-unicode-tab.patch": "c07035e9fcc8811a5a54d97f25e503da10d8d26fb6ed44b8df382aba3c2eb334"
+      "kwin-steam-unicode-tab.patch": "c07035e9fcc8811a5a54d97f25e503da10d8d26fb6ed44b8df382aba3c2eb334",
+      "kwin-eis-inputmethod-modifiers.patch": "5ed1a755c9708d0d35e6c8f731e839842155608e4f66db4be00c0e21b42e403f"
     },
     "patched_files": {
       "autotests/integration/CMakeLists.txt": "366a3e3f16ddf3988f401e56675909c6e6ad548a19dba7d49710acf962e3ad7f",
@@ -38,6 +40,7 @@
       "src/input.cpp": "15961193378fc5092ac528af13c8ab10ed0ec888ddd5ab73e6c82841b8c667c7",
       "src/inputmethod.cpp": "ceebaa05b4005e5552c199aa135d7548ad28f088b32f49f37e56fef5a3835136",
       "src/inputmethod.h": "9ca4ce1ce94aa9185fd713ca0f589515cafa61ed9241d4794375a3043a042e67",
+      "src/keyboard_input.cpp": "f6f2cfc89babbdba80541c1dcf6dbcc78259fcd111e56ed7378075fc3d466383",
       "src/plugins/eis/CMakeLists.txt": "a0d88df1aa2e335fade56d5ec28efcda0bd73aea1a89952a227653b7eb78b4b6",
       "src/plugins/eis/config-eis.h.in": "f87c2879a6aefaa796f354ad0ac07875cebc3ca15b5332d2f5d85f4d1d749b9b",
       "src/plugins/eis/eisbackend.cpp": "367d9593ac8e05977a26788169be28967a2ef5779707843176c593eb00f247ab",
