@@ -1,0 +1,35 @@
+{
+  "kwinVersion": "6.7.3-1.7.3",
+  "patch": "kwin-eis-inputmethod-modifiers.patch",
+  "beforeFixWithIbus": {
+    "expected": "가나다123!@#$%^&*()ABCabc",
+    "actual": "가나다12312345678()Abcabc",
+    "secondFieldExpected": "뒤!@#",
+    "secondFieldActual": "뒤123",
+    "rootCause": "InputEventFilter::passToInputMethod skipped KWin::EisDevice events (Valve 0006), while KeyboardInputRedirection::processKey still routed modifiers to active InputMethod::keyboardGrab() and suppressed m_xkb->forwardModifiers()."
+  },
+  "afterFixSuites": {
+    "gtkIbusFullCharset": {
+      "passed": true,
+      "firstFieldLength": 115,
+      "secondFieldLength": 20,
+      "tested": "Hangul syllables, double consonants (ㅃㅉㄸㄲㅆㅒㅖ), digits 0-9, Shift+digits !@#$%^&*(), ASCII symbols `~-_=+[{]}\\|;:'\",<.>/?, A-Z, a-z, canonical Tab"
+    },
+    "gtkIbusColdStartShiftFirst": {
+      "passed": true,
+      "tested": "!@#$%^&*()가!나@다#라$마%바^사&아*자(9차)0123456789"
+    },
+    "gtkIbusGermanLayout": {
+      "passed": true,
+      "layout": "de"
+    },
+    "edgeWaylandIbusMixed1008x3": {
+      "passed": true,
+      "rounds": [
+        {"round": 0, "delay": 0.005, "expectedLength": 1008, "actualLength": 1008, "matches": true, "tabSecondFieldMatches": true},
+        {"round": 1, "delay": 0.003, "expectedLength": 1008, "actualLength": 1008, "matches": true, "tabSecondFieldMatches": true},
+        {"round": 2, "delay": 0.002, "expectedLength": 1008, "actualLength": 1008, "matches": true, "tabSecondFieldMatches": true}
+      ]
+    }
+  }
+}
