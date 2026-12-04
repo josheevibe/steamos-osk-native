@@ -4,19 +4,19 @@
   "packages": {
     "kwin": {
       "base": "6.7.3-1.7",
-      "fixed": "6.7.3-1.7.2",
+      "fixed": "6.7.3-1.7.3",
       "versions": {
         "6.7.3-1.7": {
           "file": "packages/kwin-6.7.3-1.7-x86_64.pkg.tar.zst",
           "sha256": "14f6c5b9cd9f5b90c303b49bfe6864e59b52e886404b807824bf91ce68277320"
         },
-        "6.7.3-1.7.2": {
-          "file": "packages/kwin-6.7.3-1.7.2-x86_64.pkg.tar.zst",
-          "sha256": "e18466b25b3557a696aee4c3b8e347ea4b5274c2b7ca1b7f749f3005f119a8e8"
+        "6.7.3-1.7.3": {
+          "file": "packages/kwin-6.7.3-1.7.3-x86_64.pkg.tar.zst",
+          "sha256": "423abeac6b76c5ac6c326844c92e2d96f09888d95510555f8c8cf420bccf3f3b"
         }
       },
       "installed_files": {
-        "/usr/lib/libkwin.so.6.7.3": "bd6ac9c3dcc63538169bf70b730dacc5df94f12a9df17dd66734abab0c73208b",
+        "/usr/lib/libkwin.so.6.7.3": "54ff673d84caef517ac361e7eef64fb7607be7e0675a0398d2c70de0e564b11b",
         "/usr/lib/qt6/plugins/kwin/plugins/eis.so": "ca06a1639e23d0997868647a2d1ffb432a75d9cddc5f4666bf246b5d8fc0ec19"
       },
       "base_files": {
