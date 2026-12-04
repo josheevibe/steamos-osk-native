@@ -1,6 +1,6 @@
 2026-10-28
 Bundle safety tests: 10 passed (mock system commands).
-Exact source reconstruction: all 30 touched files match actual build sources.
+Exact source reconstruction: all 31 touched files match actual build sources.
 Live read-only check on original SteamOS device: compatible; installed runtime file hashes match (kwin 6.7.3-1.7.3, xorg-xwayland 24.1.14-1.1.1).
 Window rule read-only status: matches native focus/overlay rule.
 No package reinstallation, logout, reboot, input injection or user setting change during bundle preparation.
