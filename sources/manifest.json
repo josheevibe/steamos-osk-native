@@ -13,7 +13,8 @@
       "0003-workspace-remove-sleep-inhibition-while-no-outputs-a.patch",
       "kwin-584bba0-official.patch",
       "kwin-steam-unicode-tab.patch",
-      "kwin-eis-inputmethod-modifiers.patch"
+      "kwin-eis-inputmethod-modifiers.patch",
+      "kwin-scratch-keymap-evdev.patch"
     ],
     "sha256": {
       "kwin-6.7.3.tar.xz": "345b45d400884cc6b00f4b3585cc056aa2780f32afe2df394d20c5a98273c559",
@@ -27,7 +28,8 @@
       "0003-workspace-remove-sleep-inhibition-while-no-outputs-a.patch": "ae91f261441a27bd48876798de14c3b25cc9a35c52d2e0f70e4c2eeb435bb778",
       "kwin-584bba0-official.patch": "f9b6deb59e6f252e51b5e96aa506db0edfc68342d9e5127a6a5aa74da312d1b0",
       "kwin-steam-unicode-tab.patch": "c07035e9fcc8811a5a54d97f25e503da10d8d26fb6ed44b8df382aba3c2eb334",
-      "kwin-eis-inputmethod-modifiers.patch": "5ed1a755c9708d0d35e6c8f731e839842155608e4f66db4be00c0e21b42e403f"
+      "kwin-eis-inputmethod-modifiers.patch": "5ed1a755c9708d0d35e6c8f731e839842155608e4f66db4be00c0e21b42e403f",
+      "kwin-scratch-keymap-evdev.patch": "109590bb4c3e0725e6ff2649b6f65719f27593b12778a728a39024aa56f52bb1"
     },
     "patched_files": {
       "autotests/integration/CMakeLists.txt": "366a3e3f16ddf3988f401e56675909c6e6ad548a19dba7d49710acf962e3ad7f",
@@ -54,6 +56,7 @@
       "src/workspace.cpp": "c508d0a5fc0032db5b1b72bfce0164ac3a235baa04e499eb3a940af2276128a9",
       "src/x11window.cpp": "53c8cc7035d5a3928fdfbb827349c01c2fe6df1070d7f79c14fcefb2d27714d8",
       "src/x11window.h": "d95c488ed3ce230020a1f44a86b0f2fd3bdc66d717373cd31404dec7a5ad7c53",
+      "src/xkb.cpp": "75ace73b942b2a8c56da424f44352c18bbc6fd50c1d44cb5392d4dbfee733f01",
       "src/xkb.h": "eb3a8cbe535519c164a9350ce0beeef81b7b514b6b734e184d8fbea2202f30a3"
     }
   },
